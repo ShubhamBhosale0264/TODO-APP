@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To‑Do List — Single File App</title>
+</head>
+<link rel="stylesheet" href="design.css">
+<body>
+  <main class="app" role="application" aria-labelledby="appTitle">
+    <header>
+      <div class="logo" aria-hidden>TD</div>
+      <div>
+        <h1 id="appTitle">Smart To‑Do</h1>
+        <p class="lead">Add tasks, set priority, reorder, edit — everything saved locally.</p>
+      </div>
+    </header>
+
+    <form id="addForm" class="add" aria-label="Add new task">
+      <input id="newTask" class="input" placeholder="What needs to be done? (press Enter to add)" aria-label="Task description" />
+      <select id="priority" class="input small" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input id="dueDate" type="date" class="input small" aria-label="Due date" />
+      <button class="btn primary" aria-label="Add task">Add</button>
+    </form>
+
+    <div class="controls">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button data-filter="all" class="active" role="tab" aria-selected="true">All</button>
+        <button data-filter="active" role="tab">Active</button>
+        <button data-filter="completed" role="tab">Completed</button>
+      </div>
+
+      <div style="margin-left:auto; display:flex; gap:8px; align-items:center">
+        <button id="clearCompleted" class="btn ghost" title="Clear completed">Clear completed</button>
+        <button id="exportBtn" class="btn ghost" title="Export tasks">Export</button>
+        <button id="importBtn" class="btn ghost" title="Import tasks">Import</button>
+        <input id="fileInput" type="file" accept="application/json" style="display:none" />
+      </div>
+    </div>
+
+    <ul id="list" class="list" aria-live="polite"></ul>
+
+    <footer class="toolbox">
+      <div class="small-muted"><span id="count">0</span> tasks</div>
+      <div class="small-muted">Tip: drag to reorder • double-click task to edit</div>
+    </footer>
+  </main>
+
+  <template id="taskTpl">
+    <li class="task" draggable="true">
+      <div class="checkbox" role="button" tabindex="0" aria-pressed="false"></div>
+      <div class="title" contenteditable="false" tabindex="0"></div>
+      <div class="meta">
+        <div class="tag priority"></div>
+        <div class="tag due"></div>
+        <div class="actions">
+          <button class="icon-btn editBtn" title="Edit">✏️</button>
+          <button class="icon-btn deleteBtn" title="Delete">🗑️</button>
+        </div>
+      </div>
+    </li>
+  </template>
+  <script src="script.js"></script>
+</body>
+</html>
